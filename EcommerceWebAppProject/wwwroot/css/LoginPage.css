@@ -1,0 +1,292 @@
+﻿/* =========================================================
+   E-CART AUTHENTICATION
+   ========================================================= */
+
+.auth-page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient( circle at 10% 20%, rgba(13, 110, 253, 0.12), transparent 30% ), radial-gradient( circle at 90% 80%, rgba(111, 66, 193, 0.12), transparent 30% ), linear-gradient( 135deg, #f8faff 0%, #eef4ff 50%, #f8f9fa 100% );
+}
+
+
+/* Background shapes */
+
+.auth-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.auth-shape-1 {
+    width: 350px;
+    height: 350px;
+    top: -150px;
+    left: -120px;
+    background: rgba(13, 110, 253, 0.12);
+}
+
+.auth-shape-2 {
+    width: 400px;
+    height: 400px;
+    bottom: -200px;
+    right: -150px;
+    background: rgba(111, 66, 193, 0.12);
+}
+
+
+/* Main card */
+
+.auth-card {
+    position: relative;
+    z-index: 2;
+    padding: 2.2rem;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 5px 15px rgba(0, 0, 0, 0.04);
+    backdrop-filter: blur(10px);
+    animation: authCardAppear 0.6s ease;
+}
+
+
+/* Logo */
+
+.auth-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+.auth-logo-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: white;
+    font-size: 24px;
+    background: linear-gradient( 135deg, #0d6efd, #6f42c1 );
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.25);
+}
+
+.auth-brand {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.auth-logo small {
+    color: #6c757d;
+    font-size: 11px;
+}
+
+
+/* Heading */
+
+.auth-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #172033;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+
+/* Inputs */
+
+.auth-input {
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+    .auth-input:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.10);
+        transform: translateY(-1px);
+    }
+
+
+/* Floating labels */
+
+.form-floating > label {
+    color: #6c757d;
+}
+
+
+/* Password */
+
+.password-wrapper {
+    position: relative;
+}
+
+    .password-wrapper .auth-input {
+        padding-right: 50px;
+    }
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #6c757d;
+    font-size: 18px;
+    z-index: 5;
+    cursor: pointer;
+}
+
+    .password-toggle:hover {
+        color: #0d6efd;
+    }
+
+
+/* Checkbox */
+
+.form-check-input {
+    cursor: pointer;
+}
+
+.form-check-label {
+    cursor: pointer;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+
+/* Links */
+
+.auth-link {
+    color: #0d6efd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+    .auth-link:hover {
+        text-decoration: underline;
+    }
+
+
+/* Login button */
+
+.auth-login-btn {
+    height: 52px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient( 135deg, #0d6efd, #6f42c1 );
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .auth-login-btn:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(13, 110, 253, 0.30);
+    }
+
+    .auth-login-btn:active {
+        transform: translateY(0);
+    }
+
+
+/* Divider */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+    .auth-divider::before,
+    .auth-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #e9ecef;
+    }
+
+    .auth-divider span {
+        color: #adb5bd;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+/* Register */
+
+.auth-register-link {
+    color: #0d6efd;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .auth-register-link:hover {
+        text-decoration: underline;
+    }
+
+
+/* Alert */
+
+.auth-alert {
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+
+/* Footer */
+
+.auth-footer {
+    color: #6c757d;
+}
+
+
+/* Animation */
+
+@keyframes authCardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .auth-card {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+
+    .auth-title {
+        font-size: 26px;
+    }
+
+    .auth-logo {
+        margin-bottom: 1.5rem;
+    }
+}

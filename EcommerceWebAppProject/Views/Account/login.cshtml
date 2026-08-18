@@ -1,0 +1,260 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-page">
+
+    <!-- Background Decorations -->
+    <div class="auth-shape auth-shape-1"></div>
+    <div class="auth-shape auth-shape-2"></div>
+
+    <div class="container">
+
+        <div class="row justify-content-center align-items-center min-vh-100 py-5">
+
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+
+                <div class="auth-card">
+
+                    <!-- Logo -->
+                    <div class="auth-logo">
+
+                        <div class="auth-logo-icon">
+                            <i class="bi bi-cart3"></i>
+                        </div>
+
+                        <div>
+                            <span class="auth-brand">
+                                E-Cart
+                            </span>
+
+                            <small>
+                                Online Shopping
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Heading -->
+                    <div class="text-center mb-4">
+
+                        <h2 class="auth-title">
+                            Welcome Back
+                        </h2>
+
+                        <p class="auth-subtitle">
+                            Sign in to continue shopping
+                        </p>
+
+                    </div>
+
+
+                    <!-- Error -->
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger auth-alert"
+                             role="alert">
+
+                            <i class="bi bi-exclamation-circle me-2"></i>
+
+                            @ViewBag.Error
+
+                        </div>
+                    }
+
+
+                    <!-- Login Form -->
+                    <form asp-controller="Account"
+                          asp-action="Login"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+
+                        <!-- Email -->
+                        <div class="form-floating mb-3">
+
+                            <input type="email"
+                                   name="userName"
+                                   id="userName"
+                                   class="form-control auth-input"
+                                   placeholder="Email"
+                                   autocomplete="email"
+                                   required />
+
+                            <label for="userName">
+
+                                <i class="bi bi-envelope me-2"></i>
+                                Email Address
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- Password -->
+                        <div class="form-floating mb-3 password-wrapper">
+
+                            <input type="password"
+                                   name="password"
+                                   id="password"
+                                   class="form-control auth-input"
+                                   placeholder="Password"
+                                   autocomplete="current-password"
+                                   required />
+
+                            <label for="password">
+
+                                <i class="bi bi-lock me-2"></i>
+                                Password
+
+                            </label>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword()"
+                                    aria-label="Show password">
+
+                                <i id="passwordIcon"
+                                   class="bi bi-eye"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- Remember / Forgot -->
+                        <div class="d-flex justify-content-between
+                            align-items-center mb-4">
+
+                            <div class="form-check">
+
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       id="rememberMe" />
+
+                                <label class="form-check-label"
+                                       for="rememberMe">
+
+                                    Remember me
+
+                                </label>
+
+                            </div>
+
+                            <a href="#"
+                               class="auth-link">
+
+                                Forgot password?
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- Login Button -->
+                        <button type="submit"
+                                class="btn auth-login-btn w-100">
+
+                            <span>
+                                Login
+                            </span>
+
+                            <i class="bi bi-arrow-right ms-2"></i>
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- Divider -->
+                    <div class="auth-divider">
+
+                        <span>
+                            OR
+                        </span>
+
+                    </div>
+
+
+                    <!-- Register -->
+                    <div class="text-center">
+
+                        <p class="mb-0 text-muted">
+
+                            Don't have an account?
+
+                            <a asp-controller="Account"
+                               asp-action="Register"
+                               class="auth-register-link">
+
+                                Create Account
+
+                            </a>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Footer -->
+                <div class="text-center mt-4">
+
+                    <small class="auth-footer">
+
+                        <i class="bi bi-shield-check me-1"></i>
+
+                        Secure & trusted shopping
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const icon =
+                document.getElementById("passwordIcon");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                icon.classList.remove("bi-eye");
+
+                icon.classList.add("bi-eye-slash");
+
+            }
+            else {
+
+                password.type = "password";
+
+                icon.classList.remove("bi-eye-slash");
+
+                icon.classList.add("bi-eye");
+
+            }
+
+        }
+
+    </script>
+
+}

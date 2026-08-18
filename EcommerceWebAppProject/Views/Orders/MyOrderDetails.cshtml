@@ -1,0 +1,188 @@
+﻿@model EcommerceWebAppProject.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+
+    decimal subtotal =
+        Model.OrderDetails.Sum(
+            x => x.Quantity * x.UnitPrice);
+
+    decimal shipping =
+        Model.TotalAmount - subtotal;
+}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                Order #@Model.OrderId
+            </h2>
+
+            <p class="text-muted">
+                @Model.OrderDate.ToString(
+                    "dd MMM yyyy hh:mm tt")
+            </p>
+
+        </div>
+
+        <a asp-action="MyOrders"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Back
+
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Products -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+                        Ordered Products
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    @foreach (var item in Model.OrderDetails)
+                    {
+                        <div class="row
+                            align-items-center
+                            border-bottom py-3">
+
+                            <div class="col-md-6">
+
+                                <strong>
+                                    @item.Product?.ProductName
+                                </strong>
+
+                            </div>
+
+                            <div class="col-md-2">
+                                @item.Quantity
+                            </div>
+
+                            <div class="col-md-2">
+                                ₹@item.UnitPrice.ToString("N2")
+                            </div>
+
+                            <div class="col-md-2">
+
+                                <strong>
+                                    ₹@((item.Quantity *
+                                                                            item.UnitPrice)
+                                                                            .ToString("N2"))
+                                </strong>
+
+                            </div>
+
+                        </div>
+                    }
+
+                    <div class="text-end mt-4">
+
+                        <h5>
+                            Subtotal:
+                            ₹@subtotal.ToString("N2")
+                        </h5>
+
+                        <h5>
+                            Shipping:
+                            ₹@shipping.ToString("N2")
+                        </h5>
+
+                        <h4 class="fw-bold">
+                            Total:
+                            ₹@Model.TotalAmount.ToString("N2")
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Address -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        Order Status
+                    </h5>
+                </div>
+
+                <div class="card-body text-center">
+
+                    <span class="badge bg-primary fs-6">
+                        @Model.OrderStatus
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+                        Delivery Address
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <strong>
+                        @Model.FullName
+                    </strong>
+
+                    <br />
+
+                    @Model.Address
+                    <br />
+
+                    @Model.City,
+                    @Model.State
+                    <br />
+
+                    @Model.Pincode
+
+                    <hr />
+
+                    <strong>
+                        Phone:
+                    </strong>
+
+                    @Model.PhoneNumber
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

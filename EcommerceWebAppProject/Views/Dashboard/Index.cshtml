@@ -1,0 +1,592 @@
+﻿@model EcommerceWebAppProject.Models.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+   
+}
+<div class="admin-dashboard">
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header mb-4">
+
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+
+                <span class="dashboard-title-icon">
+                    <i class="bi bi-speedometer2"></i>
+                </span>
+
+                <h2 class="dashboard-title mb-0">
+                    Admin Dashboard
+                </h2>
+
+            </div>
+
+            <p class="dashboard-subtitle mb-0">
+                Welcome back, Administrator. Here's what's happening
+                with your E-Cart today.
+            </p>
+        </div>
+
+        <div class="dashboard-header-actions">
+
+            <span class="admin-badge">
+                <i class="bi bi-shield-check"></i>
+                Administrator
+            </span>
+
+          
+
+        </div>
+
+    </div>
+
+
+    <!-- Statistics -->
+    <div class="row g-4 mb-4">
+
+        <!-- Products -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card stat-products">
+
+                <div class="stat-card-content">
+
+                    <div>
+
+                        <p class="stat-label">
+                            Total Products
+                        </p>
+
+                        <h2 class="stat-value">
+                            @Model.TotalProducts
+                        </h2>
+
+                        <a asp-controller="Products"
+                           asp-action="Index"
+                           class="stat-link">
+
+                            Manage Products
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Orders -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card stat-orders">
+
+                <div class="stat-card-content">
+
+                    <div>
+
+                        <p class="stat-label">
+                            Total Orders
+                        </p>
+
+                        <h2 class="stat-value">
+                            @Model.TotalOrders
+                        </h2>
+
+                        <a asp-controller="Orders"
+                           asp-action="Index"
+                           class="stat-link">
+
+                            Manage Orders
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Customers -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card stat-customers">
+
+                <div class="stat-card-content">
+
+                    <div>
+
+                        <p class="stat-label">
+                            Customers
+                        </p>
+
+                        <h2 class="stat-value">
+                            @Model.TotalCustomers
+                        </h2>
+
+                        <span class="stat-description">
+                            Registered customers
+                        </span>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Revenue -->
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card stat-revenue">
+
+                <div class="stat-card-content">
+
+                    <div>
+
+                        <p class="stat-label">
+                            Total Revenue
+                        </p>
+
+                        <h2 class="stat-value revenue-value">
+                            ₹@Model.TotalRevenue.ToString("N2")
+                        </h2>
+
+                        <span class="stat-description">
+                            Excluding cancelled orders
+                        </span>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        <i class="bi bi-currency-rupee"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Order Overview -->
+    <div class="row g-4 mb-4">
+
+        <!-- Pending -->
+        <div class="col-lg-6">
+
+            <div class="overview-card">
+
+                <div class="overview-header">
+
+                    <div>
+
+                        <span class="overview-icon pending-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </span>
+
+                    </div>
+
+                    <div class="flex-grow-1 ms-3">
+
+                        <span class="overview-label">
+                            Pending Orders
+                        </span>
+
+                        <h3 class="overview-number">
+                            @Model.PendingOrders
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="progress progress-modern">
+
+                    <div class="progress-bar bg-warning"
+                         role="progressbar"
+                         style="width:@(
+                         Model.TotalOrders == 0
+                             ? 0
+                             : (Model.PendingOrders * 100 /
+                                Model.TotalOrders)
+                                             )%">
+                    </div>
+
+                </div>
+
+                <small class="text-muted mt-2 d-block">
+                    Orders waiting for processing
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- Delivered -->
+        <div class="col-lg-6">
+
+            <div class="overview-card">
+
+                <div class="overview-header">
+
+                    <div>
+
+                        <span class="overview-icon delivered-icon">
+                            <i class="bi bi-check-circle"></i>
+                        </span>
+
+                    </div>
+
+                    <div class="flex-grow-1 ms-3">
+
+                        <span class="overview-label">
+                            Delivered Orders
+                        </span>
+
+                        <h3 class="overview-number">
+                            @Model.DeliveredOrders
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="progress progress-modern">
+
+                    <div class="progress-bar bg-success"
+                         role="progressbar"
+                         style="width:@(
+                         Model.TotalOrders == 0
+                             ? 0
+                             : (Model.DeliveredOrders * 100 /
+                                Model.TotalOrders)
+                                             )%">
+                    </div>
+
+                </div>
+
+                <small class="text-muted mt-2 d-block">
+                    Successfully completed orders
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="row g-4">
+
+        <!-- Recent Orders -->
+        <div class="col-xl-8">
+
+            <div class="dashboard-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h5 class="panel-title">
+                            Recent Orders
+                        </h5>
+
+                        <p class="panel-subtitle">
+                            Latest customer orders
+                        </p>
+
+                    </div>
+
+                    <a asp-controller="Orders"
+                       asp-action="Index"
+                       class="btn panel-action">
+
+                        View All
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table dashboard-table align-middle mb-0">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th class="text-end">Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @if (!Model.RecentOrders.Any())
+                            {
+                                <tr>
+
+                                    <td colspan="5"
+                                        class="empty-state">
+
+                                        <i class="bi bi-inbox"></i>
+
+                                        <p>
+                                            No orders found.
+                                        </p>
+
+                                    </td>
+
+                                </tr>
+                            }
+                            else
+                            {
+                                foreach (var order in Model.RecentOrders)
+                                {
+                                    <tr>
+
+                                        <td>
+
+                                            <span class="order-number">
+                                                #@order.OrderId
+                                            </span>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="customer-cell">
+
+                                                <div class="customer-avatar">
+
+                                                    @(
+                                                        string.IsNullOrWhiteSpace(
+                                                            order.FullName)
+                                                        ? "?"
+                                                        : order.FullName
+                                                            .Substring(0, 1)
+                                                            .ToUpper()
+                                                    )
+
+                                                </div>
+
+                                                <span>
+                                                    @order.FullName
+                                                </span>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <strong>
+                                                ₹@order.TotalAmount.ToString("N2")
+                                            </strong>
+
+                                        </td>
+
+                                        <td>
+
+                                            @if (order.OrderStatus == "Pending")
+                                            {
+                                                <span class="status-badge status-pending">
+                                                    <i class="bi bi-clock"></i>
+                                                    Pending
+                                                </span>
+                                            }
+                                            else if (order.OrderStatus == "Confirmed")
+                                            {
+                                                <span class="status-badge status-confirmed">
+                                                    <i class="bi bi-check"></i>
+                                                    Confirmed
+                                                </span>
+                                            }
+                                            else if (order.OrderStatus == "Shipped")
+                                            {
+                                                <span class="status-badge status-shipped">
+                                                    <i class="bi bi-truck"></i>
+                                                    Shipped
+                                                </span>
+                                            }
+                                            else if (order.OrderStatus == "Delivered")
+                                            {
+                                                <span class="status-badge status-delivered">
+                                                    <i class="bi bi-check-circle"></i>
+                                                    Delivered
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-badge status-cancelled">
+                                                    <i class="bi bi-x-circle"></i>
+                                                    @order.OrderStatus
+                                                </span>
+                                            }
+
+                                        </td>
+
+                                        <td class="text-end">
+
+                                            <a asp-controller="Orders"
+                                               asp-action="Details"
+                                               asp-route-id="@order.OrderId"
+                                               class="btn btn-sm order-details-btn">
+
+                                                <i class="bi bi-eye"></i>
+                                                Details
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+                                }
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Low Stock -->
+        <div class="col-xl-4">
+
+            <div class="dashboard-panel h-100">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h5 class="panel-title">
+                            Low Stock
+                        </h5>
+
+                        <p class="panel-subtitle">
+                            Products requiring attention
+                        </p>
+
+                    </div>
+
+                    <a asp-controller="Products"
+                       asp-action="Index"
+                       class="btn panel-action">
+
+                        View
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="low-stock-list">
+
+                    @if (!Model.LowStockProducts.Any())
+                    {
+                        <div class="empty-stock">
+
+                            <div class="stock-success-icon">
+
+                                <i class="bi bi-check-lg"></i>
+
+                            </div>
+
+                            <h6>
+                                Stock looks good
+                            </h6>
+
+                            <p>
+                                All products have sufficient stock.
+                            </p>
+
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (var product
+                            in Model.LowStockProducts)
+                        {
+                            <div class="stock-item">
+
+                                <div class="stock-product-icon">
+
+                                    <i class="bi bi-box"></i>
+
+                                </div>
+
+                                <div class="stock-product-info">
+
+                                    <strong>
+                                        @product.ProductName
+                                    </strong>
+
+                                    <small>
+                                        @product.Category?.CategoryName
+                                    </small>
+
+                                </div>
+
+                                <span class="stock-count">
+
+                                    @product.StockQuantity
+
+                                    <small>
+                                        left
+                                    </small>
+
+                                </span>
+
+                            </div>
+                        }
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

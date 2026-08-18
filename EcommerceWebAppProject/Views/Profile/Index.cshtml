@@ -1,0 +1,267 @@
+﻿@model EcommerceWebAppProject.Models.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            My Profile
+        </h2>
+
+        <p class="text-muted">
+            Manage your personal information and delivery address.
+        </p>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle"></i>
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="row">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+                        Personal Information
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Index"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger">
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="FullName"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="FullName"
+                                       class="form-control" />
+
+                                <span asp-validation-for="FullName"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Email"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="Email"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Email"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="PhoneNumber"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="PhoneNumber"
+                                       class="form-control" />
+
+                                <span asp-validation-for="PhoneNumber"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <h5 class="mb-3">
+                            Saved Delivery Address
+                        </h5>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Address"
+                                   class="form-label">
+                            </label>
+
+                            <textarea asp-for="Address"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="House / Street / Area">
+                            </textarea>
+
+                            <span asp-validation-for="Address"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+
+                                <label asp-for="City"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="City"
+                                       class="form-control" />
+
+                                <span asp-validation-for="City"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label asp-for="State"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="State"
+                                       class="form-control" />
+
+                                <span asp-validation-for="State"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label asp-for="Pincode"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="Pincode"
+                                       class="form-control"
+                                       maxlength="6" />
+
+                                <span asp-validation-for="Pincode"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            <i class="bi bi-save"></i>
+                            Save Changes
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Quick Links -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+                        My Account
+                    </h5>
+
+                </div>
+
+                <div class="list-group list-group-flush">
+
+                    <a asp-controller="Profile"
+                       asp-action="Index"
+                       class="list-group-item
+                        list-group-item-action">
+
+                        <i class="bi bi-person me-2"></i>
+                        My Profile
+
+                    </a>
+
+                    <a asp-controller="Orders"
+                       asp-action="MyOrders"
+                       class="list-group-item
+                        list-group-item-action">
+
+                        <i class="bi bi-receipt me-2"></i>
+                        My Orders
+
+                    </a>
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="list-group-item
+                        list-group-item-action">
+
+                        <i class="bi bi-cart me-2"></i>
+                        My Cart
+
+                    </a>
+
+                    <a asp-controller="Shop"
+                       asp-action="Index"
+                       class="list-group-item
+                        list-group-item-action">
+
+                        <i class="bi bi-shop me-2"></i>
+                        Continue Shopping
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+
+}

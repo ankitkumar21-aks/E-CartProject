@@ -1,0 +1,626 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* =========================================================
+   E-CART NAVBAR
+   ========================================================= */
+
+.ecart-navbar {
+    min-height: 70px;
+    background: rgba(255, 255, 255, .96);
+    border-bottom: 1px solid #edf0f5;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .04);
+    backdrop-filter: blur(10px);
+}
+
+.ecart-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #172033 !important;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+    .ecart-brand:hover {
+        color: #0d6efd !important;
+    }
+
+.ecart-brand-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient( 135deg, #0d6efd, #6f42c1 );
+    box-shadow: 0 6px 15px rgba(13, 110, 253, .20);
+}
+
+.ecart-nav-link {
+    display: flex !important;
+    align-items: center;
+    gap: 7px;
+    margin: 0 3px;
+    padding: 10px 13px !important;
+    border-radius: 9px;
+    color: #667085 !important;
+    font-size: 14px;
+    font-weight: 500;
+    transition: .2s ease;
+}
+
+    .ecart-nav-link i {
+        font-size: 16px;
+    }
+
+    .ecart-nav-link:hover {
+        color: #0d6efd !important;
+        background: #f0f5ff;
+    }
+
+.ecart-user-area {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 18px;
+    border-left: 1px solid #e9ecef;
+}
+
+.ecart-user-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #0d6efd;
+    background: #eaf2ff;
+}
+
+.ecart-user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.ecart-user-name {
+    max-width: 170px;
+    overflow: hidden;
+    color: #343a40;
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ecart-user-info small {
+    color: #8a93a2;
+    font-size: 11px;
+}
+
+@media (max-width: 991px) {
+
+    .ecart-user-area {
+        margin-top: 10px;
+        padding: 10px 0;
+        border-left: 0;
+        border-top: 1px solid #edf0f5;
+    }
+}
+/* =========================================
+   E-CART MODERN DYNAMIC BACKGROUND
+   ========================================= */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: radial-gradient( circle at 10% 20%, rgba(13, 110, 253, 0.08) 0, rgba(13, 110, 253, 0.08) 80px, transparent 81px ), radial-gradient( circle at 90% 15%, rgba(13, 110, 253, 0.07) 0, rgba(13, 110, 253, 0.07) 140px, transparent 141px ), radial-gradient( circle at 85% 80%, rgba(13, 110, 253, 0.06) 0, rgba(13, 110, 253, 0.06) 120px, transparent 121px ), linear-gradient( 135deg, #f8fbff 0%, #eef5ff 45%, #f8fbff 100% );
+    background-attachment: fixed;
+    color: #172033;
+}
+
+
+    /* =========================================
+   Decorative Background
+   ========================================= */
+
+    body::before {
+        content: "";
+        position: fixed;
+        width: 420px;
+        height: 420px;
+        left: -220px;
+        bottom: -180px;
+        border: 70px solid rgba(13, 110, 253, 0.06);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+
+    body::after {
+        content: "";
+        position: fixed;
+        width: 350px;
+        height: 350px;
+        right: -180px;
+        top: 100px;
+        border: 1px solid rgba(13, 110, 253, 0.12);
+        border-radius: 50%;
+        box-shadow: 0 0 0 35px rgba(13, 110, 253, 0.025), 0 0 0 80px rgba(13, 110, 253, 0.02);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+
+/* =========================================
+   Main Content
+   ========================================= */
+
+main {
+    min-height: calc(100vh - 150px);
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+
+/* =========================================
+   Navbar
+   ========================================= */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(15px);
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(20, 50, 100, 0.08);
+    border-radius: 0 0 16px 16px;
+}
+
+
+/* =========================================
+   Cards
+   ========================================= */
+
+.card {
+    border: none !important;
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 16px !important;
+    box-shadow: 0 8px 25px rgba(30, 60, 100, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 35px rgba(30, 60, 100, 0.12);
+    }
+
+
+/* =========================================
+   Dashboard Statistics Cards
+   ========================================= */
+
+.dashboard-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 30px rgba(30, 60, 100, 0.08);
+}
+
+
+    .dashboard-card::after {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        right: -40px;
+        top: -40px;
+        border-radius: 50%;
+        background: rgba(13, 110, 253, 0.06);
+    }
+
+
+/* =========================================
+   Buttons
+   ========================================= */
+
+.btn {
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+
+.btn-primary {
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.20);
+}
+
+
+    .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.28);
+    }
+
+
+/* =========================================
+   Tables
+   ========================================= */
+
+.table {
+    background: transparent;
+}
+
+
+    .table thead {
+        background: #f5f8fc;
+    }
+
+
+    .table tbody tr {
+        transition: background 0.2s ease;
+    }
+
+
+        .table tbody tr:hover {
+            background: rgba(13, 110, 253, 0.035);
+        }
+
+
+/* =========================================
+   Forms
+   ========================================= */
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border: 1px solid #dce4ef;
+    padding: 10px 13px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+    }
+
+
+/* =========================================
+   Footer
+   ========================================= */
+
+/* =========================================
+   E-CART FOOTER
+   ========================================= */
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient( circle at 10% 20%, rgba(13, 110, 253, 0.08) 0, rgba(13, 110, 253, 0.08) 80px, transparent 81px ), radial-gradient( circle at 90% 15%, rgba(13, 110, 253, 0.07) 0, rgba(13, 110, 253, 0.07) 140px, transparent 141px ), radial-gradient( circle at 85% 80%, rgba(13, 110, 253, 0.06) 0, rgba(13, 110, 253, 0.06) 120px, transparent 121px ), linear-gradient( 135deg, #f8fbff 0%, #eef5ff 45%, #f8fbff 100% );
+    background-attachment: fixed;
+    color: #172033;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
+
+main {
+    flex: 1 0 auto;
+    min-height: auto;
+    padding-top: 20px;
+    padding-bottom: 60px;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+    position: static !important;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #dfe6ef;
+    box-shadow: 0 -4px 20px rgba(30, 60, 100, 0.05);
+    padding: 20px 0;
+}
+/* =========================================
+   E-CART OPERATION POPUP
+   ========================================= */
+
+.operation-message-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 420px;
+    max-width: calc(100% - 30px);
+    z-index: 99999;
+    pointer-events: none;
+}
+
+
+.operation-message {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+    pointer-events: auto;
+    animation: popupShow 0.35s ease;
+}
+
+
+/* Success */
+
+.operation-success {
+    border-left: 5px solid #198754;
+}
+
+    .operation-success .operation-icon {
+        color: #198754;
+    }
+
+
+/* Error */
+
+.operation-error {
+    border-left: 5px solid #dc3545;
+}
+
+    .operation-error .operation-icon {
+        color: #dc3545;
+    }
+
+
+/* Icon */
+
+.operation-icon {
+    font-size: 35px;
+}
+
+
+/* Text */
+
+.operation-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+    .operation-content strong {
+        font-size: 16px;
+    }
+
+    .operation-content span {
+        font-size: 14px;
+        color: #687386;
+    }
+
+
+/* Close button */
+
+.operation-close {
+    border: none;
+    background: transparent;
+    color: #777;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+    .operation-close:hover {
+        color: #000;
+    }
+
+
+/* Animation */
+
+@keyframes popupShow {
+
+    from {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+@keyframes popupHide {
+
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    .operation-message-container {
+        width: calc(100% - 30px);
+    }
+
+    .operation-message {
+        padding: 15px;
+    }
+
+    .operation-icon {
+        font-size: 28px;
+    }
+}
+/* =========================================
+   CUSTOMER SHOP SEARCH
+   ========================================= */
+
+.shop-search {
+    position: relative;
+    width: 260px;
+}
+
+    .shop-search i {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #8a93a2;
+        z-index: 2;
+    }
+
+    .shop-search input {
+        height: 42px;
+        padding-left: 38px;
+        border-radius: 10px;
+    }
+
+/* Category */
+
+.shop-filter {
+    width: 190px;
+    height: 42px;
+}
+
+/* Price */
+
+.shop-price {
+    width: 120px;
+    height: 42px;
+}
+
+/* Search button */
+
+.shop-search-btn {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 10px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .shop-search {
+        width: 100%;
+    }
+
+    .shop-filter,
+    .shop-price {
+        width: 100%;
+    }
+
+    .shop-search-btn {
+        width: 100%;
+    }
+
+    /* =========================================
+   NAVBAR USER + LOGOUT
+   ========================================= */
+
+    .ecart-user-area {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-left: auto;
+        padding-left: 18px;
+        border-left: 1px solid #e9ecef;
+    }
+
+    /* User information */
+
+    .ecart-user-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 100px;
+    }
+
+    .ecart-user-name {
+        color: #343a40;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .ecart-user-info small {
+        color: #8a93a2;
+        font-size: 12px;
+    }
+
+    /* Logout button */
+
+    .ecart-logout-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+    }
+
+        .ecart-logout-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.15);
+        }
